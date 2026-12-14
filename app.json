@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "The Army Fitness",
+    "slug": "thearmyfitness",
+    "scheme": "thearmyfitness",
+    "version": "1.0.7",
+    "icon": "./assets/images/logo.png",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a member photo.",
+          "cameraPermission": "Take a member photo.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-font",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#EAF4F8"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "android": {
+      "package": "com.thearmyfitness.app",
+      "versionCode": 8,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundColor": "#102A43"
+      },
+      "permissions": []
+    },
+    "ios": {
+      "bundleIdentifier": "com.thearmyfitness.app",
+      "buildNumber": "8",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "1fa7a664-59a6-45ab-82e0-63f61e9fd928"
+      }
+    }
+  }
+}
