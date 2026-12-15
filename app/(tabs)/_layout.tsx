@@ -42,14 +42,9 @@ export default function TabLayout() {
           },
           tabBarIcon: ({ color, focused }) => (
             <View
-              style={{
-                width: 38,
-                height: 27,
-                borderRadius: 14,
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: focused ? C.pale : 'transparent',
-              }}
+              className={`h-[27px] w-[38px] items-center justify-center rounded-[14px] ${
+                focused ? 'bg-mist' : 'bg-transparent'
+              }`}
             >
               <Ionicons
                 name={(focused ? icons?.filled : icons?.outline) as any}

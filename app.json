@@ -36,6 +36,13 @@
           "resizeMode": "contain",
           "backgroundColor": "#EAF4F8"
         }
+      ],
+      [
+        "react-native-share",
+        {
+          "ios": ["whatsapp"],
+          "android": ["com.whatsapp", "com.whatsapp.w4b"]
+        }
       ]
     ],
     "experiments": {

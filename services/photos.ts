@@ -55,7 +55,3 @@ export async function uploadCompressedMemberPhoto(uri: string, mimeType?: string
   if (error) throw error;
   return supabase.storage.from('member-photos').getPublicUrl(path).data.publicUrl;
 }
-
-export async function uploadMemberPhoto(uri: string) {
-  return uploadCompressedMemberPhoto(uri);
-}
