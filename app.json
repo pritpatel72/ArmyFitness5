@@ -1,9 +1,9 @@
 {
   "expo": {
     "name": "The Army Fitness",
-    "slug": "thearmyfitness",
+    "slug": "prit",
     "scheme": "thearmyfitness",
-    "version": "1.0.7",
+    "version": "1.0.14",
     "icon": "./assets/images/logo.png",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -36,14 +36,16 @@
           "resizeMode": "contain",
           "backgroundColor": "#EAF4F8"
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true
     },
     "android": {
       "package": "com.thearmyfitness.app",
-      "versionCode": 8,
+      "versionCode": 15,
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/logo.png",
         "backgroundColor": "#102A43"
@@ -52,7 +54,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.thearmyfitness.app",
-      "buildNumber": "8",
+      "buildNumber": "15",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -64,7 +66,7 @@
         }
       },
       "eas": {
-        "projectId": "1fa7a664-59a6-45ab-82e0-63f61e9fd928"
+        "projectId": "5b350ccd-4abb-46ac-ba13-0e827addc817"
       }
     }
   }

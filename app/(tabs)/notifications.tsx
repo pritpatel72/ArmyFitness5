@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useMemo,useState}from'react';import{useSafeAreaInsets}from'react-native-safe-area-context';
-import{View,Text,Pressable,ScrollView,Linking,Alert}from'react-native';
+import{View,Text,Pressable,ScrollView,Alert}from'react-native';
 import{Ionicons}from'@expo/vector-icons';
 import AsyncStorage from'@react-native-async-storage/async-storage';
 import{useRouter}from'expo-router';
@@ -18,7 +18,7 @@ export default function Notifications(){const insets=useSafeAreaInsets();
  const remaining=notices.filter(n=>!dismissed.includes(n.key));const expired=remaining.filter(n=>n.kind==='Expired'),expiring=remaining.filter(n=>n.kind==='Expiring');const visible=remaining.filter(n=>filter==='All'||n.kind===filter);
  const save=useCallback(async(next:string[])=>{setDismissed(next);try{await AsyncStorage.setItem(KEY,JSON.stringify(next))}catch{Alert.alert('Notifications','Could not save notification changes.')}},[]);
  const clearAll=()=>{if(!notices.length)return;save([...new Set([...dismissed,...notices.map(n=>n.key)])])};
- const sendWhatsApp=(n:Notice)=>{const msg=(settings?.whatsapp_template||'Hello {name}, your membership expired on {expiry_date}. Your pending balance is {balance}.').replaceAll('{name}',n.member.name).replaceAll('{expiry_date}',new Date(n.member.end).toLocaleDateString('en-IN')).replaceAll('{balance}',money(n.due));Linking.openURL(`https://wa.me/${n.member.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`).catch(()=>Alert.alert('WhatsApp unavailable','Install WhatsApp to send a message.'))};
+ const sendWhatsApp=(n:Notice)=>router.push(`/members/${n.member.id}`);
  const chip=(label:string,count:number,kind:'All'|Kind,color:string,bg:string)=><Pressable key={label} onPress={()=>setFilter(kind)} style={{paddingHorizontal:12,paddingVertical:8,borderRadius:18,backgroundColor:filter===kind?color:bg,borderWidth:1,borderColor:filter===kind?color:color+'35'}}><Text style={{fontSize:12,fontWeight:'800',color:filter===kind?'white':color}}>{label} ({count})</Text></Pressable>;
  return <View style={S.page}><View style={{paddingHorizontal:18,paddingTop:insets.top+16,paddingBottom:12,backgroundColor:'white',borderBottomWidth:1,borderBottomColor:C.line,flexDirection:'row',alignItems:'center'}}><Pressable onPress={()=>router.back()} hitSlop={10} style={{flexDirection:'row',alignItems:'center',flex:1,gap:8}}><Ionicons name="arrow-back" size={20} color={C.navy}/><Text style={{fontSize:18,fontWeight:'800',color:C.navy}}>Notifications</Text></Pressable><Pressable onPress={clearAll} disabled={!notices.length} hitSlop={8}><Text style={{fontSize:13,fontWeight:'800',color:notices.length?C.blue:C.muted}}>Clear All</Text></Pressable></View>
  <View style={{flexDirection:'row',gap:7,paddingHorizontal:14,paddingVertical:12,borderBottomWidth:1,borderBottomColor:C.line,backgroundColor:'white'}}>{chip('All',notices.length,'All',C.blue,'#EAF7FC')}{chip('Expired',expired.length,'Expired',C.red,'#FEF2F2')}{chip('Expiring Soon',expiring.length,'Expiring',C.orange,'#FFF7E8')}</View>
