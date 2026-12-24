@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+.git/
+dist/
+web-build/
+.env*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+.DS_Store
+*.apk
+*.aab
+expo-qr.png
+supabase/.temp/
